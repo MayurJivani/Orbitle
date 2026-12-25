@@ -406,6 +406,7 @@ function renderMode() {
 	const locked = answers.length > 0
 	for (const b of modeButtons) {
 		b.classList.toggle('is-on', b.dataset.mode === mode.id)
+		b.setAttribute('aria-pressed', String(b.dataset.mode === mode.id))
 		// Locked after the first answer: the mode is what the earlier rounds were
 		// scored on, and changing it would silently rewrite them.
 		b.disabled = locked

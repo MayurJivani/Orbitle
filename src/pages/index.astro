@@ -121,7 +121,7 @@ const stars = Array.from({ length: 150 }, () => {
 			</p>
 		</section>
 
-		<aside class="plate panel">
+		<aside class="plate panel" aria-live="polite">
 			<div id="verdict" hidden>
 				<p class="points"><b id="points">0</b><span class="tag" id="grade"></span></p>
 				<div class="row">
@@ -257,6 +257,8 @@ const stars = Array.from({ length: 150 }, () => {
 	.prompt { grid-area: prompt; }
 	.about { grid-area: about; }
 	.prompt-head { display: flex; justify-content: space-between; gap: 10px; }
+	#round { white-space: nowrap; }
+	#mode-note { text-align: right; }
 	h2 { font-size: 27px; line-height: 1.1; margin: 8px 0 2px; }
 	.primary { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: var(--muted); }
 	.chip {
@@ -352,6 +354,9 @@ const stars = Array.from({ length: 150 }, () => {
 	.hint { margin: 8px 0 0; text-align: center; }
 
 	.panel { grid-area: panel; }
+	/* Nothing to show before the first answer, and an empty plate reads as broken. */
+	.panel:has(> #verdict[hidden]):has(> #summary[hidden]) { display: none; }
+	#verdict:not([hidden]) + #summary { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
 
 	.row {
 		display: flex;
@@ -453,13 +458,16 @@ const stars = Array.from({ length: 150 }, () => {
 		/* The difficulty buttons in the header already say which mode is on. */
 		#mode-note { display: none; }
 		.brief {
-			grid-template-columns: auto 1fr auto 1fr;
-			gap: 2px 8px;
+			/* The width is short and the comparison long, so the last column takes
+			   the slack instead of splitting it and wrapping a word per line. */
+			grid-template-columns: auto auto auto 1fr;
+			gap: 2px 12px;
 			margin-top: 8px;
 			padding-top: 8px;
 		}
 		.brief dt { font-size: 9px; letter-spacing: 0.1em; }
-		.brief dd { font-size: 12px; }
+		/* Left-aligned, or the first value butts up against the second label. */
+		.brief dd { font-size: 12px; text-align: left; }
 		.host { font-size: 11px; margin-top: 6px; }
 
 		/* The three buttons say what they are; the word above them does not earn
