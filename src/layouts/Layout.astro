@@ -22,6 +22,16 @@ const { title } = Astro.props
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		{/* The build emits no inline script or style, so everything can be 'self'.
+		    Build only, since Vite injects inline styles in dev. frame-ancestors cannot be
+		    set from a meta tag; it belongs in the Caddy block. */}
+		{import.meta.env.PROD && (
+			<meta
+				http-equiv="Content-Security-Policy"
+				content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+			/>
+		)}
+		<meta name="referrer" content="strict-origin-when-cross-origin" />
 		<title>{title}</title>
 		<meta
 			name="description"
