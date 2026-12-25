@@ -33,6 +33,8 @@ import {
 	toWindow,
 	ringValues,
 	savedAnswers,
+	streak,
+	untilTomorrow,
 	windowFor,
 } from '../../shared/orbit.js'
 import { OBJECTS } from '../../shared/objects.js'
@@ -71,6 +73,7 @@ const el = {
 	summary: $('summary'),
 	total: $('total'),
 	runs: $('runs'),
+	tomorrow: $('tomorrow'),
 	place: $('place'),
 	next: $('next'),
 	share: $('share'),
@@ -350,7 +353,27 @@ function run() {
 	return rounds.map((r, i) => score(answers[i], r.question.valueOf(r.object), dialOf(r), mode))
 }
 
+/** Did the player finish the day with this key? Read straight from its save. */
+function finished(k) {
+	try {
+		const raw = JSON.parse(localStorage.getItem(`orbitle:${k}`) ?? 'null')
+		const list = Array.isArray(raw) ? raw : raw?.answers
+		return Array.isArray(list) && savedAnswers(list, ROUNDS_PER_DAY).length === ROUNDS_PER_DAY
+	} catch {
+		return false
+	}
+}
+
+let ticking = 0
+function sayTomorrow() {
+	if (dayKey() !== key) return location.reload()
+	const days = streak(key, finished)
+	el.tomorrow.textContent = `A new five in ${untilTomorrow()}${days > 1 ? ` · ${days} days in a row` : ''}`
+}
+
 function finish() {
+	sayTomorrow()
+	ticking ||= setInterval(sayTomorrow, 30_000)
 	const points = run()
 	el.total.textContent = String(points.reduce((a, b) => a + b, 0))
 	el.runs.textContent = points.map((p) => grade(p).glyph).join('')

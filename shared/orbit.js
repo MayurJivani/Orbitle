@@ -528,6 +528,24 @@ export function savedAnswers(list, count) {
 	return out
 }
 
+/**
+ * How many days in a row, ending with `key`, the player finished. `done` is
+ * asked about one day key at a time, so the storage stays the caller's.
+ */
+export function streak(key, done) {
+	let n = 0
+	for (let d = new Date(`${key}T00:00:00Z`); done(dayKey(d)); d.setUTCDate(d.getUTCDate() - 1)) n++
+	return n
+}
+
+/** Time to the next UTC midnight, said the short way: "5h 12m", "48m". */
+export function untilTomorrow(date = new Date()) {
+	const next = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + 1)
+	const minutes = Math.max(1, Math.ceil((next - date.getTime()) / 60_000))
+	const h = Math.floor(minutes / 60)
+	return h ? `${h}h ${minutes % 60}m` : `${minutes}m`
+}
+
 /** The day number, counting from launch. Only used to label the puzzle. */
 export function dayNumber(key) {
 	const epoch = Date.UTC(2026, 0, 1)

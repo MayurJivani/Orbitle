@@ -32,6 +32,8 @@ import {
 	ringValues,
 	savedAnswers,
 	score,
+	streak,
+	untilTomorrow,
 	speedKms,
 	supports,
 	toT,
@@ -299,6 +301,22 @@ test('a damaged save resumes from its good prefix, never shifted', () => {
 	assert.deepEqual(savedAnswers([1, 2, 3, 4, 5, 6, 7], 5), [1, 2, 3, 4, 5])
 	assert.deepEqual(savedAnswers([null, 2], 5), [])
 	assert.deepEqual(savedAnswers([], 5), [])
+})
+
+test('a streak counts back from today and stops at the first gap', () => {
+	const played = new Set(['2026-02-27', '2026-02-28', '2026-03-01', '2026-03-03'])
+	const done = (k) => played.has(k)
+	// Across a month end, which is where day arithmetic usually slips.
+	assert.equal(streak('2026-03-01', done), 3)
+	assert.equal(streak('2026-03-03', done), 1)
+	assert.equal(streak('2026-03-02', done), 0)
+})
+
+test('the countdown runs to the next UTC midnight', () => {
+	assert.equal(untilTomorrow(new Date('2026-03-01T18:48:00Z')), '5h 12m')
+	assert.equal(untilTomorrow(new Date('2026-03-01T23:12:30Z')), '48m')
+	assert.equal(untilTomorrow(new Date('2026-03-01T23:59:59Z')), '1m')
+	assert.equal(untilTomorrow(new Date('2026-03-01T00:00:00Z')), '24h 0m')
 })
 
 test('ratio reads the same whichever side the guess fell on', () => {
