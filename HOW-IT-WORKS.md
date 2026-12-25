@@ -36,7 +36,7 @@ called). Adding a fourth question is a table entry, not a feature.
 Only the distance is curated. The period is Kepler's third law and the mean
 speed is a square root, both over the same semi-major axis and the primary's
 standard gravitational parameter, of which there are nine. That is nine numbers
-instead of two more hand-typed columns on ninety-nine entries, and it means the
+instead of two more hand-typed columns on every entry, and it means the
 period can never disagree with the distance it was derived from. The tests check
 the derivation against published figures for the ISS, the Moon, Earth, Charon
 and Jupiter, so an arithmetic slip fails loudly rather than teaching somebody
@@ -73,7 +73,7 @@ anything.
 
 Bands share their boundaries rather than overlapping, so a distance belongs to
 exactly one frame, nothing needs a stored hint that could drift away from its
-distance, and the tests assert exactly that for all ninety-nine entries.
+distance, and the tests assert exactly that for every entry.
 
 ## Fifteen dials, none of them hand-tuned
 
@@ -240,7 +240,7 @@ all derivable from each other given the host's mu, so stating any one of them
 before the reveal gives away all three, whichever of them was being asked. That
 is also why the per-entry notes are post-reveal: a good number of them state the
 answer outright ("about 420 km up", "30 AU", "twice a day round the Earth"), and
-auditing ninety-nine sentences for leaks by eye is exactly the sort of thing
+auditing a hundred and fifty-nine sentences for leaks by eye is exactly the sort of thing
 that silently rots. A test takes every entry, formats all three of its
 quantities, and asserts none of those strings appear in its briefing or its
 host line.
@@ -342,7 +342,7 @@ no script, no layout shift and nothing to recompute on resize.
 
 ## The catalogue
 
-`shared/objects.js`, ninety-nine entries, rounded public figures from NASA and
+`shared/objects.js`, 159 entries, rounded public figures from NASA and
 JPL fact sheets. Rounding is fine: the scoring cannot see a 1% error.
 
 Each entry carries `tags`, the subject categories a day draws across: stations,

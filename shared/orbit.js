@@ -427,8 +427,8 @@ export function briefingFor(o) {
  *
  * Nothing here is hand-written per object. An altitude is the semi-major axis
  * minus the primary's radius, "in host radii" is a division, and the
- * light-time is a division by c. Ninety-nine entries would otherwise need
- * ninety-nine paragraphs, and most of them would go stale.
+ * light-time is a division by c. Every entry would otherwise need its own
+ * paragraph, and most of them would go stale.
  */
 export function factsFor(o) {
 	const host = PRIMARIES[o.primary]

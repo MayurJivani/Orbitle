@@ -90,14 +90,14 @@ how many orbits a year it works out to, and the note.
 
 None of it is written out per entry. Each entry carries one distance and one
 width; the host contributes a radius, a mass and a note; everything else is
-arithmetic over those. Ninety-nine entries would otherwise need ninety-nine
-paragraphs, and most of them would go stale.
+arithmetic over those. A hundred and fifty-nine entries would otherwise need as
+many paragraphs, and most of them would go stale.
 
-Ninety-nine things to be asked about, in eighteen categories: stations, spy
-satellites, dead missions, moons, Trojans, centaurs, Kuiper belt objects,
-comets and the rest. Growing that list (in `shared/objects.js`) is the cheapest
-way to improve the game, and it is the only part of this repo that needs no
-code.
+A hundred and fifty-nine things to be asked about, in nineteen categories:
+stations, crewed capsules, spy satellites, dead missions, moons, Trojans,
+centaurs, Kuiper belt objects, comets and the rest. Growing that list (in
+`shared/objects.js`) is the cheapest way to improve the game, and it is the
+only part of this repo that needs no code.
 
 ### On a phone
 
@@ -135,7 +135,7 @@ There are no environment variables.
 ## Project structure
 
 ```
-shared/objects.js     the catalogue: 99 entries and their hosts
+shared/objects.js     the catalogue: 159 entries and their hosts
 shared/orbit.js       Kepler, dials, frames, scoring, the daily seed
 src/pages/index.astro the page
 src/scripts/client.js the dial, zoom, briefing and reveal in the browser

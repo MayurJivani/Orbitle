@@ -283,7 +283,21 @@ test('every catalogue entry is complete and lands on exactly one frame', () => {
 		assert.ok(o.tags?.length, `${o.id} has no category`)
 		assert.equal(FRAMES.filter((f) => o.km > f.minKm && o.km < f.maxKm).length, 1, `${o.id} frames`)
 	}
-	assert.ok(ids.size >= 80, `catalogue is down to ${ids.size} entries`)
+	assert.ok(ids.size >= 150, `catalogue is down to ${ids.size} entries`)
+})
+
+test('no two entries share a name, a brief or a note', () => {
+	// Names compared without "The/A/An" and punctuation, so "The Hope probe" and
+	// "Hope probe" count as the same thing.
+	const norm = (s) => s.toLowerCase().replace(/^(the|a|an) /, '').replace(/[^a-z0-9]/g, '')
+	for (const field of ['name', 'brief', 'note']) {
+		const seen = new Map()
+		for (const o of OBJECTS) {
+			const k = norm(o[field])
+			assert.ok(!seen.has(k), `${o.id} repeats the ${field} of ${seen.get(k)}`)
+			seen.set(k, o.id)
+		}
+	}
 })
 
 test('every category has enough entries to be a category', () => {
