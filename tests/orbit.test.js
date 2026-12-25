@@ -30,6 +30,7 @@ import {
 	periodSeconds,
 	ratio,
 	ringValues,
+	savedAnswers,
 	score,
 	speedKms,
 	supports,
@@ -288,6 +289,16 @@ test('every category has enough entries to be a category', () => {
 	for (const o of OBJECTS) for (const tag of o.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1)
 	assert.ok(counts.size >= 10, `only ${counts.size} categories`)
 	for (const [tag, n] of counts) assert.ok(n >= 3, `category "${tag}" only has ${n} entries`)
+})
+
+test('a damaged save resumes from its good prefix, never shifted', () => {
+	// A filter used to drop the bad middle entry and slide round 3's answer onto
+	// round 2, which then scored against the wrong object.
+	assert.deepEqual(savedAnswers([4_000, 'x', 9_000], 5), [4_000])
+	assert.deepEqual(savedAnswers([1, 2, -3, 4], 5), [1, 2])
+	assert.deepEqual(savedAnswers([1, 2, 3, 4, 5, 6, 7], 5), [1, 2, 3, 4, 5])
+	assert.deepEqual(savedAnswers([null, 2], 5), [])
+	assert.deepEqual(savedAnswers([], 5), [])
 })
 
 test('ratio reads the same whichever side the guess fell on', () => {

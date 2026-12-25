@@ -513,6 +513,21 @@ export function dayKey(date = new Date()) {
 	return date.toISOString().slice(0, 10)
 }
 
+/**
+ * The answers worth resuming from a saved list: the leading run of usable
+ * numbers, at most one per round. A prefix rather than a filter, because
+ * answers are positional and dropping a bad one from the middle would slide
+ * every later answer onto the wrong round.
+ */
+export function savedAnswers(list, count) {
+	const out = []
+	for (const n of list) {
+		if (out.length === count || !(Number.isFinite(n) && n > 0)) break
+		out.push(n)
+	}
+	return out
+}
+
 /** The day number, counting from launch. Only used to label the puzzle. */
 export function dayNumber(key) {
 	const epoch = Date.UTC(2026, 0, 1)

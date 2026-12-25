@@ -32,6 +32,7 @@ import {
 	toT,
 	toWindow,
 	ringValues,
+	savedAnswers,
 	windowFor,
 } from '../../shared/orbit.js'
 import { OBJECTS } from '../../shared/objects.js'
@@ -116,7 +117,7 @@ function load() {
 		const list = Array.isArray(raw) ? raw : raw?.answers
 		if (!Array.isArray(list)) return fallback
 		return {
-			answers: list.filter((n) => Number.isFinite(n) && n > 0).slice(0, rounds.length),
+			answers: savedAnswers(list, rounds.length),
 			mode: modeById(raw?.mode ?? fallback.mode.id),
 		}
 	} catch {
@@ -421,6 +422,12 @@ for (const b of modeButtons) {
 		renderRound()
 	})
 }
+
+// A phone keeps a tab alive for days, so coming back to it after UTC midnight
+// would otherwise show yesterday's finished hand and "a new five tomorrow".
+document.addEventListener('visibilitychange', () => {
+	if (!document.hidden && dayKey() !== key) location.reload()
+})
 
 el.zoomIn.addEventListener('click', () => stepZoom(1))
 el.zoomOut.addEventListener('click', () => stepZoom(-1))

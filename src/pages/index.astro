@@ -396,7 +396,8 @@ const stars = Array.from({ length: 150 }, () => {
 	.points, .total { display: flex; align-items: baseline; gap: 10px; margin: 2px 0 8px; }
 	.points b, .total b { font-family: var(--display); font-size: 42px; line-height: 1; }
 
-	.runs { font-size: 20px; letter-spacing: 0.1em; margin: 10px 0 2px; }
+	/* pre-line so the copy fallback keeps the share text's line breaks. */
+	.runs { font-size: 20px; letter-spacing: 0.1em; margin: 10px 0 2px; white-space: pre-line; }
 
 	.commit {
 		grid-area: commit;
